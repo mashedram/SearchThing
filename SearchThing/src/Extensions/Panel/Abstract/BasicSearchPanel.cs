@@ -8,7 +8,7 @@ using UnityEngine;
 namespace SearchThing.Extensions.Panel.Abstract;
 
 public abstract class BasicSearchPanel<TCrate> : ISearchPanel, IDescriptiveItemInfo
-    where TCrate : class, IRequiredItemInfo, ISearchEntry
+    where TCrate : class, IRequiredItemInfo
 {
     private ISearchResults<TCrate>? _results;
 

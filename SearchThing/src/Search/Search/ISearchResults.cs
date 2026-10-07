@@ -1,7 +1,7 @@
 ﻿namespace SearchThing.Search.Search;
 
 public interface ISearchResults<out TCrate>
-    where TCrate : class, ISearchEntry
+    where TCrate : class
 {
     IEnumerable<TCrate> GetPage(int page, int pageSize);
     public int GetPageCount(int pageSize);

@@ -59,9 +59,7 @@ public class MarrowCrate :
         if (spawnableCrate == null)
             throw new ArgumentNullException(nameof(spawnableCrate));
 
-        var knownCrate = CrateDatabaseManager.GetOrCreateKnownCrate(spawnableCrate);
-
-        Id = knownCrate.Id;
+        Id = Guid.NewGuid();
         _name = new SearchTag(spawnableCrate.name);
         Description = spawnableCrate._description;
         _palletName = new SearchTag(spawnableCrate._pallet.name);
@@ -71,6 +69,8 @@ public class MarrowCrate :
         Redacted = spawnableCrate._redacted;
 
         Salt = spawnableCrate.name.GetSalt();
+        
+        CrateDatabaseManager.CreateKnownCrate(Id, spawnableCrate);
 
         if (!spawnableCrate._pallet.IsInMarrowGame() &&
             AssetWarehouse.Instance.TryGetPalletManifest(spawnableCrate._pallet._barcode, out var palletManifest))

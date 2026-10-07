@@ -1,4 +1,5 @@
-﻿using SearchThing.Extensions.Pages;
+﻿using SearchThing.Downloading;
+using SearchThing.Extensions.Pages;
 using SearchThing.Extensions.Panel.Filter;
 using SearchThing.Extensions.Panel.History;
 using SearchThing.Fusion;
@@ -21,7 +22,8 @@ public class SpawnablePageProvider
         new FusionPage(),
 #if UNLOCKED
         new BasicSearchPage(
-            new RedactedSearchPanel()
+            new RedactedSearchPanel(),
+            new RemoteCratePage()
         )
 #endif
     };

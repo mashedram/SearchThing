@@ -1,7 +1,15 @@
-﻿using Il2CppSLZ.Marrow.Forklift.Model;
+﻿using System.Diagnostics.CodeAnalysis;
+using Il2CppSLZ.Marrow.Forklift.Model;
 using Il2CppSLZ.Marrow.Warehouse;
 using LiteDB;
+using SearchThing.Downloading;
+using SearchThing.Extensions.Sort;
 using SearchThing.Search.Database.Entity;
+using SearchThing.Search.Search;
+using SearchThing.Search.Sorting;
+
+// We can't trust the nullability of LiteDB's FindOne method, so we disable the warning for this file.
+// ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
 
 namespace SearchThing.Search.Database;
 
@@ -26,7 +34,7 @@ public static class CrateDatabaseManager
 
     // Crate accessors
 
-    private static long? GetModId(Crate crate)
+    private static ModFile? GetModId(Crate crate)
     {
         // Try to get the manifest for the crate's pallet
         if (!AssetWarehouse.Instance.palletManifests.TryGetValue(crate._pallet._barcode, out var manifest))
@@ -42,36 +50,64 @@ public static class CrateDatabaseManager
 
             if (modIOTarget != null)
             {
-                return modIOTarget.ModId;
+                return new ModFile(modIOTarget.ModId, modIOTarget.ModfileId);
             }
         }
 
         return null;
     }
 
-    public static KnownCrate GetOrCreateKnownCrate(Crate crate)
+    public static void CreateKnownCrate(Guid guid, Crate crate)
     {
         var barcode = crate._barcode._id;
         var knownCrate = _knownCrates.FindOne(kc => kc.Barcode == barcode);
         
-        if (knownCrate != null)
-            return knownCrate;
-
-
+        if (knownCrate is not null)
+            return;
+        
+        var maybeModFile = GetModId(crate);
+        if (maybeModFile == null)
+            return;
+        
         knownCrate = new KnownCrate
         {
-            Id = Guid.NewGuid(),
+            Id = guid,
             Name = crate.name,
             Barcode = barcode,
-            ModId = GetModId(crate)
+            ModFile = maybeModFile
         };
         _knownCrates.Insert(knownCrate);
-        return knownCrate;
+    }
+    
+    public static bool TryGetKnownCrate(string barcode, [MaybeNullWhen(false)] out KnownCrate knownCrate)
+    {
+        knownCrate = _knownCrates.FindOne(kc => kc.Barcode == barcode);
+        return knownCrate != null;
     }
 
     public static string? GetBarcode(Guid crateId)
     {
         var knownCrate = _knownCrates.FindOne(kc => kc.Id == crateId);
         return knownCrate?.Barcode;
+    }
+    
+    public static void Search(string query, ISearchOrder order, Action<ISearchResults<KnownCrateInfo>> callback)
+    {
+        // TODO - Implement a more efficient search mechanism, possibly using LiteDB's query capabilities instead of in-memory filtering.
+        // TODO - FUCK THIS OFF TO ANOTHER THREAD FOR THE LOVE OF GOD
+        var results = _knownCrates.Find(kc => kc.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
+            .Select(kc => new KnownCrateInfo(kc))
+            .ToList();
+
+        // Sort the results based on the provided order
+        results = order switch
+        {
+            AlphabeticalSearchOrder => results.OrderBy(r => r.Name).ToList(),
+            DateNewAddedSearchOrder => results.OrderByDescending(r => r.Id).ToList(),
+            DateOldAddedSearchOrder => results.OrderBy(r => r.Id).ToList(),
+            _ => results
+        };
+
+        callback(new SearchResults<KnownCrateInfo>(results));
     }
 }

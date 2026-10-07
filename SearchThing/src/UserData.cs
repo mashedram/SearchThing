@@ -5,7 +5,7 @@ namespace SearchThing;
 public static class UserData
 {
     public static readonly string DirectoryPath = MelonEnvironment.UserDataDirectory + "/searchthing";
-    public static readonly string DatabasePath = DirectoryPath + "/database.db";
+    public static readonly string DatabasePath = DirectoryPath + "/crates.db";
     public static readonly string PresetsPath = DirectoryPath + "/presets";
 
     static UserData()

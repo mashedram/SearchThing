@@ -2,7 +2,6 @@
 using MelonLoader;
 using SearchThing.Extensions.Panel.Data;
 using SearchThing.Extensions.Panel.Data.Extensions;
-using SearchThing.Search.Data;
 using UnityEngine;
 using UnityEngine.UI;
 

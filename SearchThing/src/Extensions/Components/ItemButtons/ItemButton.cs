@@ -2,7 +2,6 @@
 using Il2CppTMPro;
 using SearchThing.Extensions.Panel.Data;
 using SearchThing.Extensions.Panel.Data.Extensions;
-using SearchThing.Search.Data;
 using SearchThing.Search.Interaction;
 using UnityEngine;
 using UnityEngine.UI;

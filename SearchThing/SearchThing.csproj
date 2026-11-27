@@ -47,10 +47,10 @@
             <HintPath>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies\Assembly-CSharp.dll</HintPath>
         </Reference>
         <Reference Include="AudioImportLib">
-            <HintPath>$(BONELAB_DIR)\Mods\AudioImportLib.dll</HintPath>
+            <HintPath>$(MOD_DIR)\Mods\AudioImportLib.dll</HintPath>
         </Reference>
         <Reference Include="BoneLib">
-            <HintPath>$(BONELAB_DIR)\Mods\BoneLib.dll</HintPath>
+            <HintPath>$(MOD_DIR)\Mods\BoneLib.dll</HintPath>
         </Reference>
         <Reference Include="Il2CppInterop.Common">
             <HintPath>$(BONELAB_DIR)\MelonLoader\net6\Il2CppInterop.Common.dll</HintPath>
@@ -77,7 +77,7 @@
             <HintPath>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies\Il2CppUniTask.dll</HintPath>
         </Reference>
         <Reference Include="LabFusion">
-            <HintPath>$(BONELAB_DIR)\Mods\LabFusion.dll</HintPath>
+            <HintPath>$(MOD_DIR)\Mods\LabFusion.dll</HintPath>
         </Reference>
         <Reference Include="MelonLoader">
             <HintPath>$(BONELAB_DIR)\MelonLoader\net6\MelonLoader.dll</HintPath>
@@ -395,6 +395,10 @@
 
     <ItemGroup>
         <Folder Include="src\Migrations\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Include="dependencies\LiteDB\LiteDB.csproj" />
     </ItemGroup>
 
 </Project>

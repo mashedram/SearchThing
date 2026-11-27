@@ -4,10 +4,11 @@ using SearchThing.Search.Data;
 using SearchThing.Search.Marrow;
 using SearchThing.Search.Search;
 using SearchThing.Search.Sorting;
+using SearchThing.Util;
 
 namespace SearchThing.History;
 
-public class HistoryItemInfo : ITrackedDateItemInfo, IDescriptiveItemInfo, ICreatorItemInfo, ICrateTypeItemInfo, ICrateBoundItemInfo, ISearchEntry
+public class HistoryItemInfo : ITrackedDateItemInfo, IDescriptiveItemInfo, ICreatorItemInfo, ICrateTypeItemInfo, IBarcodedItemInfo, IWrappedItemInfo, ISearchEntry
 {
     public MarrowCrate MarrowCrate { get; }
     public DateTime DateAdded { get; set; }
@@ -29,8 +30,8 @@ public class HistoryItemInfo : ITrackedDateItemInfo, IDescriptiveItemInfo, ICrea
     public CrateSubType CrateSubType => MarrowCrate.CrateSubType;
     public IEnumerable<IFuzzySearchable> SearchFields => MarrowCrate.SearchFields;
     public int Salt => MarrowCrate.Salt;
-    public Barcode Barcode => MarrowCrate.Barcode;
-    public IRequiredItemInfo Crate => MarrowCrate;
+    public MarrowBarcode Barcode => MarrowCrate.Barcode;
+    public IRequiredItemInfo Parent => MarrowCrate;
 }
 
 public static class HistoryManager

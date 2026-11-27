@@ -7,7 +7,6 @@ using SearchThing.Extensions.Components.ItemButtons;
 using SearchThing.Extensions.Components.PanelButtons;
 using SearchThing.Extensions.Panel;
 using SearchThing.Extensions.Panel.Data;
-using SearchThing.Search.Data;
 using SearchThing.Util;
 using UnityEngine;
 using UnityEngine.Events;

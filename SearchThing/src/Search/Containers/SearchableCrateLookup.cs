@@ -4,7 +4,7 @@ using SearchThing.Search.Search;
 namespace SearchThing.Search.Containers;
 
 public class SearchableCrateLookup<T> : ISearchableCrateList<T>
-    where T : class, ISearchEntry, ICrateBoundItemInfo
+    where T : class, ISearchEntry, IBarcodedItemInfo
 {
     private readonly ReaderWriterLockSlim _lock = new();
     private readonly Dictionary<string, T> _lookup = new();
@@ -15,7 +15,7 @@ public class SearchableCrateLookup<T> : ISearchableCrateList<T>
         _lock.EnterWriteLock();
         try
         {
-            _lookup[crate.Barcode._id] = crate;
+            _lookup[crate.Barcode] = crate;
             _crates.Add(crate);
         }
         finally
@@ -31,7 +31,7 @@ public class SearchableCrateLookup<T> : ISearchableCrateList<T>
         {
             foreach (var crate in crates)
             {
-                _lookup[crate.Barcode._id] = crate;
+                _lookup[crate.Barcode] = crate;
                 _crates.Add(crate);
             }
         }

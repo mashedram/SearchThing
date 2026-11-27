@@ -1,5 +1,4 @@
-﻿using SearchThing.Extensions.Components.ItemButtons;
-using SearchThing.Search.Data;
+﻿using SearchThing.Search.Data;
 using SearchThing.Util;
 using UnityEngine;
 

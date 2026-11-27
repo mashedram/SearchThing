@@ -21,6 +21,16 @@ public class BodylogAccessor
     }
 
     private static PullCordDevice? _cordDevice;
+    
+    public static void ClearCordDeviceCache()
+    {
+        _cordDevice = null;
+    }
+    
+    public static RigManager? GetRigManager()
+    {
+        return GetRig();
+    }
 
     public static PullCordDevice? GetCordDevice()
     {

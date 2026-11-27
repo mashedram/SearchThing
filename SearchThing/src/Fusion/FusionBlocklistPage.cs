@@ -23,18 +23,18 @@ public class FusionBlocklistPage : BasicSearchPanel<MarrowCrate>
 
     private Color? GetItemFunctionHighlight(SpawnablePanelExtension extension, IItemRenderInfo itemInfo)
     {     
-        if (itemInfo.GetSource() is not ICrateBoundItemInfo { Barcode: var barcode })
+        if (itemInfo.GetSource() is not IBarcodedItemInfo { Barcode: var barcode })
             return null;
 
-        return FusionBlacklistHelper.IsBlacklisted(barcode._id) ? Color.red : Color.green;
+        return FusionBlacklistHelper.IsBlacklisted(barcode) ? Color.red : Color.green;
     }
 
     private void OnItemFunction(SpawnablePanelExtension extension, IItemRenderInfo itemInfo)
     {
-        if (itemInfo.GetSource() is not ICrateBoundItemInfo { Barcode: var barcode })
+        if (itemInfo.GetSource() is not IBarcodedItemInfo { Barcode: var barcode })
             return;
 
-        FusionBlacklistHelper.ToggleBlacklist(barcode._id);
+        FusionBlacklistHelper.ToggleBlacklist(barcode);
 
         MakeDirty();
         extension.RequestRefresh();
@@ -56,7 +56,7 @@ public class FusionBlocklistPage : BasicSearchPanel<MarrowCrate>
         {
             GetActionIconFunc = (_, _) => BlockIcon,
             GetActionHighlightFunc = GetItemFunctionHighlight
-        }, new LabelColorExtension(FusionBlacklistHelper.IsBlacklisted(crate.Barcode._id) ? Color.red : Color.green));
+        }, new LabelColorExtension(FusionBlacklistHelper.IsBlacklisted(crate.Barcode) ? Color.red : Color.green));
     }
 
     protected override void Search(string query, ISearchOrder order, Action<ISearchResults<MarrowCrate>> callback)

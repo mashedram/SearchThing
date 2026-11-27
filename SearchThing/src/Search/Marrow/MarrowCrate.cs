@@ -1,16 +1,5 @@
-﻿using Il2CppCysharp.Threading.Tasks;
-using Il2CppSLZ.Marrow.Data;
-using Il2CppSLZ.Marrow.Pool;
-using Il2CppSLZ.Marrow.SceneStreaming;
-using Il2CppSLZ.Marrow.Warehouse;
-using LabFusion.Marrow.Pool;
-using LabFusion.Network;
-using LabFusion.Player;
-using LabFusion.Representation;
-using LabFusion.RPC;
-using LabFusion.Senders;
+﻿using Il2CppSLZ.Marrow.Warehouse;
 using SearchThing.Extensions;
-using SearchThing.Extensions.Components.ItemButtons;
 using SearchThing.Patches;
 using SearchThing.Search.CrateData;
 using SearchThing.Search.Data;
@@ -18,7 +7,6 @@ using SearchThing.Search.Database;
 using SearchThing.Search.Interaction;
 using SearchThing.Search.Search;
 using SearchThing.Util;
-using UnityEngine;
 
 namespace SearchThing.Search.Marrow;
 
@@ -30,7 +18,7 @@ public class MarrowCrate :
     ICreatorItemInfo,
     ISelectableCrate,
     IConfirmableCrate,
-    ICrateBoundItemInfo,
+    IBarcodedItemInfo,
     IEquatable<MarrowCrate>
 {
     private readonly SearchTag _name;
@@ -50,9 +38,7 @@ public class MarrowCrate :
     public CrateType CrateType { get; }
     public CrateSubType CrateSubType { get; }
     public DateTime DateAdded { get; }
-    public Barcode Barcode { get; }
-    // Self reference for crate-bound info
-    public IRequiredItemInfo Crate => this;
+    public MarrowBarcode Barcode { get; }
 
     public MarrowCrate(Crate spawnableCrate)
     {
@@ -100,7 +86,7 @@ public class MarrowCrate :
     {
         if (other is null) return false;
         if (ReferenceEquals(this, other)) return true;
-        return Barcode._id.Equals(other.Barcode._id);
+        return Barcode.Equals(other.Barcode);
     }
 
     public override bool Equals(object? obj)
@@ -113,7 +99,7 @@ public class MarrowCrate :
 
     public override int GetHashCode()
     {
-        return Barcode._id.GetHashCode();
+        return Barcode.GetHashCode();
     }
 
     public IEnumerable<IFuzzySearchable> SearchFields => new IFuzzySearchable[]

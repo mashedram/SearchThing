@@ -1,3 +1,3 @@
-﻿namespace SearchThing.Search.Database;
+﻿namespace SearchThing.Search.Database.Entity;
 
 public record ModFile(long ModId, long FileId);

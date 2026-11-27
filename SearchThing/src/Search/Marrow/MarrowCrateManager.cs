@@ -1,5 +1,6 @@
 ﻿using Il2CppSLZ.Marrow.Warehouse;
 using SearchThing.Search.Containers;
+using SearchThing.Util;
 
 namespace SearchThing.Search.Marrow;
 
@@ -20,14 +21,9 @@ public static class MarrowCrateManager
                 .Select(crate => new MarrowCrate(crate))
         );
     }
-
-    public static MarrowCrate? GetCrate(string id)
+    
+    public static MarrowCrate? GetCrate(MarrowBarcode barcode)
     {
-        return SearchableCrateCrates.GetCrateByBarcode(id);
-    }
-
-    public static MarrowCrate? GetCrate(Barcode barcode)
-    {
-        return GetCrate(barcode._id);
+        return SearchableCrateCrates.GetCrateByBarcode(barcode);
     }
 }

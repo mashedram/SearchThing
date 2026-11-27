@@ -1,5 +1,4 @@
-﻿using SearchThing.Search.Data;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace SearchThing.Extensions.Panel.Data.Extensions;
 

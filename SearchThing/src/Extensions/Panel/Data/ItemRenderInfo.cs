@@ -1,10 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
-using Il2CppSLZ.Marrow.Warehouse;
-using SearchThing.Extensions.Components.ItemButtons;
 using SearchThing.Extensions.Panel.Data.Extensions;
 using SearchThing.Search.Data;
-using SearchThing.Util;
-using UnityEngine;
 
 namespace SearchThing.Extensions.Panel.Data;
 

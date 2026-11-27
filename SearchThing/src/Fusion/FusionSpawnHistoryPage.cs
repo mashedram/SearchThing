@@ -26,18 +26,18 @@ public class FusionSpawnHistoryPage : BasicSearchPanel<FusionSpawnHistoryEntry>
 
     public Color? GetItemFunctionHighlight(SpawnablePanelExtension extension, IItemRenderInfo itemInfo)
     {
-        if (itemInfo.GetSource() is not ICrateBoundItemInfo { Barcode: var barcode })
+        if (itemInfo.GetSource() is not IBarcodedItemInfo { Barcode: var barcode })
             return null;
 
-        return FusionBlacklistHelper.IsBlacklisted(barcode._id) ? Color.red : Color.green;
+        return FusionBlacklistHelper.IsBlacklisted(barcode) ? Color.red : Color.green;
     }
 
     public void OnItemFunction(SpawnablePanelExtension extension, IItemRenderInfo itemInfo)
     {
-        if (itemInfo.GetSource() is not ICrateBoundItemInfo { Barcode: var barcode })
+        if (itemInfo.GetSource() is not IBarcodedItemInfo { Barcode: var barcode })
             return;
 
-        FusionBlacklistHelper.ToggleBlacklist(barcode._id);
+        FusionBlacklistHelper.ToggleBlacklist(barcode);
 
         extension.RequestRefresh();
     }

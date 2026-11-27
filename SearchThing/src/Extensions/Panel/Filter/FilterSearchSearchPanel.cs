@@ -25,7 +25,7 @@ public abstract class FilterSearchSearchPanel : BasicSearchPanel<MarrowCrate>
 
     public void OnItemFunction(SpawnablePanelExtension extension, IItemRenderInfo itemInfo)
     {
-        if (itemInfo.GetSource() is not ICrateBoundItemInfo { Crate: ISearchableItemInfo crate })
+        if (itemInfo.GetSource() is not IWrappedItemInfo { Parent: ISearchableItemInfo crate })
             return;
         
         PresetManager.StartAssignmentMode(extension, crate);

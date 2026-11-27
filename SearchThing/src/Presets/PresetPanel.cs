@@ -88,7 +88,7 @@ public class PresetPanel : BasicSearchPanel<ISearchableItemInfo>
             return;
 
         var source = itemInfo.GetSource();
-        if (source is ICrateBoundItemInfo { Crate: Preset preset })
+        if (source is IWrappedItemInfo { Parent: Preset preset })
         {
             // Presets can only be deleted while they are being previewed
             if (preset.IsPreview)
@@ -101,7 +101,7 @@ public class PresetPanel : BasicSearchPanel<ISearchableItemInfo>
             return;
         }
 
-        if (source is not ICrateBoundItemInfo { Crate: ISearchableItemInfo searchableItemInfo })
+        if (source is not IWrappedItemInfo { Parent: ISearchableItemInfo searchableItemInfo })
             return;
 
         _preset.ToggleCrate(searchableItemInfo);

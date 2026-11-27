@@ -79,7 +79,7 @@ public static class SearchHelper
         }
     }
 
-    public static bool TryGetCrate(this ICrateBoundItemInfo barcodeProvider, [MaybeNullWhen(false)] out Crate outCrate)
+    public static bool TryGetCrate(this IBarcodedItemInfo barcodeProvider, [MaybeNullWhen(false)] out Crate outCrate)
     {
         return AssetWarehouse.Instance.TryGetCrate(barcodeProvider.Barcode, out outCrate);
     }

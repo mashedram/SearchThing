@@ -6,11 +6,12 @@ using SearchThing.Search.Data;
 using SearchThing.Search.Marrow;
 using SearchThing.Search.Search;
 using SearchThing.Search.Sorting;
+using SearchThing.Util;
 
 namespace SearchThing.Fusion;
 
-public record FusionSpawnHistoryEntry(Barcode Barcode, PlayerID? SpawnerId)
-    : ITrackedDateItemInfo, IDescriptiveItemInfo, ITaggedItemInfo, ICreatorItemInfo, ICrateTypeItemInfo, ICrateBoundItemInfo, ISearchEntry
+public record FusionSpawnHistoryEntry(MarrowBarcode Barcode, PlayerID? SpawnerId)
+    : ITrackedDateItemInfo, IDescriptiveItemInfo, ITaggedItemInfo, ICreatorItemInfo, ICrateTypeItemInfo, IWrappedItemInfo, IBarcodedItemInfo, ISearchEntry
 {
     public MarrowCrate? MarrowCrate { get; } = MarrowCrateManager.GetCrate(Barcode);
 
@@ -27,7 +28,7 @@ public record FusionSpawnHistoryEntry(Barcode Barcode, PlayerID? SpawnerId)
     public int Salt => MarrowCrate?.Salt ?? 0;
     public DateTime DateAdded { get; set; }
     public IEnumerable<IFuzzySearchable> SearchFields => MarrowCrate?.SearchFields ?? Array.Empty<IFuzzySearchable>();
-    public IRequiredItemInfo? Crate => MarrowCrate ?? null;
+    public IRequiredItemInfo? Parent => MarrowCrate ?? null;
 }
 
 public static class FusionSpawnHistory

@@ -10,10 +10,10 @@ public class IsBlockedFilter : ISelectableSearchOrder
 
     public int Order(ISearchOrderable orderable)
     {
-        if (orderable.Source is not ICrateBoundItemInfo barcodeHolder)
+        if (orderable.Source is not IBarcodedItemInfo barcodeHolder)
             return 0;
 
-        var isBlocked = FusionBlacklistHelper.IsBlacklisted(barcodeHolder.Barcode._id);
+        var isBlocked = FusionBlacklistHelper.IsBlacklisted(barcodeHolder.Barcode);
 
         if (isBlocked)
         {

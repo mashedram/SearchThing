@@ -5,7 +5,7 @@ using SearchThing.Search.Search;
 namespace SearchThing.History;
 
 public class BoundCrateList<TCrate> : ISearchableCrateList<TCrate>
-    where TCrate : class, ITrackedDateItemInfo, ICrateBoundItemInfo, ISearchEntry
+    where TCrate : class, ITrackedDateItemInfo, IBarcodedItemInfo, ISearchEntry
 {
     private readonly ReaderWriterLockSlim _lock = new();
     private readonly Dictionary<string, TCrate> _crates = new();
@@ -18,7 +18,7 @@ public class BoundCrateList<TCrate> : ISearchableCrateList<TCrate>
         _lock.EnterWriteLock();
         try
         {
-            var id = crate.Barcode._id;
+            var id = crate.Barcode;
 
             if (_crates.TryGetValue(id, out var existingEntry))
             {

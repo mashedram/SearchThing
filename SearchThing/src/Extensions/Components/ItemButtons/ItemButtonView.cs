@@ -1,7 +1,6 @@
 ﻿using Il2CppTMPro;
 using SearchThing.Extensions.Panel;
 using SearchThing.Extensions.Panel.Data;
-using SearchThing.Search.Data;
 using UnityEngine;
 
 namespace SearchThing.Extensions.Components.ItemButtons;

@@ -1,14 +1,14 @@
-﻿using Il2CppCysharp.Threading.Tasks;
+﻿using BoneLib;
+using Il2CppCysharp.Threading.Tasks;
 using Il2CppSLZ.Marrow.Data;
 using Il2CppSLZ.Marrow.Pool;
 using Il2CppSLZ.Marrow.SceneStreaming;
 using Il2CppSLZ.Marrow.Warehouse;
 using LabFusion.Marrow.Pool;
 using LabFusion.Network;
-using LabFusion.Player;
-using LabFusion.Representation;
 using LabFusion.RPC;
 using LabFusion.Senders;
+using MelonLoader;
 using SearchThing.Patches;
 using UnityEngine;
 
@@ -69,14 +69,29 @@ public static class SpawnUtils
             .Forget();
     }
 
-    private static void AssignAvatarCrate(Scannable avatarCrate)
+    private static void AvatarVfxCallback(bool success)
     {
-        var reference = new AvatarCrateReference(avatarCrate._barcode);
+        if (!success)
+            return;
+        
         var cordDevice = BodylogAccessor.GetCordDevice();
         if (cordDevice != null)
         {
-            cordDevice.SwapAvatar(reference).Forget();
+            cordDevice.PlayAvatarParticleEffects();
         }
+    }
+
+    private static void AssignAvatarCrate(Scannable avatarCrate)
+    {
+        var rig = BodylogAccessor.GetRigManager();
+        
+        if (rig == null)
+        {
+            MelonLogger.Warning("RigManager is null, cannot assign avatar crate.");
+            return;
+        }
+        
+        rig.SwapAvatarCrate(avatarCrate._barcode, false, (Il2CppSystem.Action<bool>)AvatarVfxCallback);
     }
 
     private static bool LoadNetworkLevel(LevelCrate levelCrate)
